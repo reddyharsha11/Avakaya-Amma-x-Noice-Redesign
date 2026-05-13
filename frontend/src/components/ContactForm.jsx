@@ -18,8 +18,13 @@ export default function ContactForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const submitData = new URLSearchParams(new FormData(e.target)).toString();
     try {
-      await axios.post('http://localhost:5000/api/contact', formData);
+      await fetch('/__forms.html', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: submitData,
+      });
       setStatus('HECK YES! WE GOT IT.');
       setFormData({ name: '', phone: '', city: '', pickle: 'Avakaya (Raw Mango)', quantity: '500g', message: '' });
     } catch (error) {
@@ -60,7 +65,13 @@ export default function ContactForm() {
               GRAB YOUR JAR
             </h3>
             
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleSubmit} className="space-y-6">
+              <input type="hidden" name="form-name" value="contact" />
+              <p style={{ display: 'none' }}>
+                <label>
+                  Don't fill this out: <input name="bot-field" />
+                </label>
+              </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <input 
                   type="text" name="name" placeholder="NAME" required

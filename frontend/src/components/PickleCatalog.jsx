@@ -8,7 +8,7 @@ export default function PickleCatalog() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/products')
+    axios.get('/api/products')
       .then(res => {
         setPickles(res.data);
         setLoading(false);
